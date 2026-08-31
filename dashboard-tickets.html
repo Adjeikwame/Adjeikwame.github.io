@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskHive | Tickets</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="dashboard-page">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark">T</span>
+        <span>TaskHive</span>
+      </div>
+
+      <nav class="nav-list" aria-label="Sidebar navigation">
+        <a class="nav-item" href="dashboard-overview.html"><span>Overview</span><span class="count-pill">9</span></a>
+        <a class="nav-item active" href="dashboard-tickets.html"><span>Tickets</span><span class="count-pill">32</span></a>
+        <a class="nav-item" href="dashboard-billing.html"><span>Billing</span><span class="count-pill">12</span></a>
+        <a class="nav-item" href="dashboard-agents.html"><span>Agents</span><span class="count-pill">7</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="service-status">
+          <div class="service-row"><span>Queue health</span><span class="status-dot"></span></div>
+          <div class="service-row"><span>Live queue</span><span>293</span></div>
+          <div class="service-row"><span>SLA risk</span><span>Low</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <div class="topbar">
+        <div class="page-title">
+          <h1>Tickets</h1>
+          <div class="page-subtitle">Support queue and triage</div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="searchbox" aria-label="Search tickets">
+            <span>⌕</span>
+            <input type="text" placeholder="Search by customer or issue" />
+          </label>
+          <button class="primary-btn" type="button">Create ticket</button>
+          <div class="userchip">
+            <span class="avatar">AS</span>
+            <span>Asha S.</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="metrics-grid">
+        <div class="metric-card">
+          <span>New tickets</span>
+          <strong id="ticketNew">0</strong>
+          <small id="ticketNewNote">Live</small>
+        </div>
+        <div class="metric-card">
+          <span>Awaiting reply</span>
+          <strong id="ticketAwaiting">0</strong>
+          <small id="ticketAwaitingNote">Live</small>
+        </div>
+        <div class="metric-card">
+          <span>Resolved today</span>
+          <strong id="ticketResolved">0</strong>
+          <small id="ticketResolvedNote">Live</small>
+        </div>
+        <div class="metric-card">
+          <span>Urgent cases</span>
+          <strong id="ticketUrgent">0</strong>
+          <small id="ticketUrgentNote" class="red">Live</small>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h3>All support tickets</h3>
+          <button class="secondary-btn" type="button">Filter</button>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-chip active" type="button">All</button>
+          <button class="filter-chip" type="button">Open</button>
+          <button class="filter-chip" type="button">Review</button>
+          <button class="filter-chip" type="button">Solved</button>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Category</th>
+              <th>Budget</th>
+              <th>Owner</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="ticketTableBody">
+            <tr>
+              <td colspan="5" class="customer-name">Loading tickets...</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:8000';
+
+    const formatGhs = (value) => {
+      const numeric = Number(String(value ?? '').replace(/[^\d.]/g, '')) || 0;
+      return `GH₵${numeric.toLocaleString('en-GH', { maximumFractionDigits: 2 })}`;
+    };
+
+    const requestJson = async (endpoint, options = {}) => {
+      const response = await fetch(`${API_BASE}${endpoint}`, {
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      const parsed = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(parsed.error || 'Request failed');
+      }
+      return parsed;
+    };
+
+    const renderTickets = (summary = {}) => {
+      const tasks = Array.isArray(summary.tasks) ? summary.tasks : [];
+      const total = tasks.length;
+      const openCount = tasks.filter((task) => (task.status || 'Open') === 'Open').length;
+      const reviewCount = tasks.filter((task) => (task.status || 'Open') === 'Review').length;
+      const solvedCount = tasks.filter((task) => (task.status || 'Open') === 'Solved').length;
+      const urgentCount = Math.max(1, Math.ceil(total / 4));
+
+      document.getElementById('ticketNew').textContent = total || 0;
+      document.getElementById('ticketAwaiting').textContent = Math.max(1, openCount || total || 1);
+      document.getElementById('ticketResolved').textContent = solvedCount || 0;
+      document.getElementById('ticketUrgent').textContent = urgentCount;
+
+      const rows = tasks.length
+        ? tasks.slice(0, 10).map((task) => {
+            const status = task.status || 'Open';
+            const statusClass = status === 'Solved' ? 'green' : status === 'Review' ? 'amber' : status === 'Queued' ? 'blue' : 'red';
+            return `
+              <tr>
+                <td class="customer-name">${task.user_name || 'Unknown'}</td>
+                <td>${task.category || 'General'}</td>
+                <td>${formatGhs(task.budget || 0)}</td>
+                <td>${task.user_name || 'Unassigned'}</td>
+                <td><span class="tag ${statusClass}">${status}</span></td>
+              </tr>
+            `;
+          }).join('')
+        : '<tr><td colspan="5" class="customer-name">No tickets available.</td></tr>';
+
+      document.getElementById('ticketTableBody').innerHTML = rows;
+    };
+
+    const loadTicketData = async () => {
+      try {
+        const result = await requestJson('/api/dashboard');
+        renderTickets(result || {});
+      } catch (error) {
+        document.getElementById('ticketTableBody').innerHTML = '<tr><td colspan="5" class="customer-name">Unable to load ticket queue.</td></tr>';
+      }
+    };
+
+    loadTicketData();
+  </script>
+</body>
+</html>

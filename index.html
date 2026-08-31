@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskHive | Hire talent for every task</title>
+    <style>
+        :root {
+            --bg: #f4f9f7;
+            --bg-2: #edf6ff;
+            --card: #ffffff;
+            --soft: #eefaf4;
+            --primary: #22c55e;
+            --primary-2: #16a34a;
+            --primary-dark: #0d5d3c;
+            --secondary: #0f172a;
+            --muted: #53657a;
+            --border: rgba(15, 23, 42, 0.08);
+            --gold: #f7b942;
+            --shadow: 0 22px 50px rgba(15, 23, 42, 0.08);
+            --shadow-soft: 0 12px 28px rgba(15, 23, 42, 0.05);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(34, 197, 94, 0.12), transparent 26%),
+                radial-gradient(circle at top right, rgba(59, 130, 246, 0.08), transparent 20%),
+                linear-gradient(180deg, #f7faf8 0%, #f4f7fb 100%);
+            color: var(--secondary);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            backdrop-filter: blur(14px);
+            background: rgba(255, 255, 255, 0.82);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-height: 78px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.05em;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--primary), #7ad9a2);
+            border-radius: 12px;
+            color: white;
+            box-shadow: 0 12px 24px rgba(34, 197, 94, 0.25);
+            font-size: 1.05rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            color: var(--muted);
+            font-size: 0.96rem;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover { color: var(--secondary); }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem 1.45rem;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .btn:hover { transform: translateY(-1px); }
+
+        .btn-small {
+            padding: 0.7rem 1.1rem;
+            font-size: 0.92rem;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--secondary);
+            border-color: var(--border);
+        }
+
+        .btn-ghost:hover { background: rgba(255,255,255,0.7); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            color: white;
+            box-shadow: 0 16px 32px rgba(22, 163, 74, 0.24);
+        }
+
+        .hero {
+            padding: 70px 0 38px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            align-items: center;
+            gap: 42px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: rgba(34, 197, 94, 0.12);
+            color: var(--primary-dark);
+            border: 1px solid rgba(22, 163, 74, 0.12);
+            border-radius: 999px;
+            padding: 0.6rem 0.9rem;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: block;
+            box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.18);
+        }
+
+        h1 {
+            margin: 20px 0 18px;
+            font-size: clamp(2.8rem, 5vw, 5rem);
+            line-height: 0.96;
+            letter-spacing: -0.08em;
+        }
+
+        .hero-copy p {
+            margin: 0;
+            max-width: 590px;
+            color: var(--muted);
+            font-size: 1.08rem;
+            line-height: 1.7;
+        }
+
+        .search-box {
+            margin-top: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 620px;
+            background: rgba(255,255,255,0.8);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: var(--shadow-soft);
+            padding: 12px 12px 12px 18px;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            flex: 1;
+            font-size: 1rem;
+            color: var(--secondary);
+        }
+
+        .search-box input::placeholder { color: #8a97a7; }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .chip {
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.75);
+            color: var(--muted);
+            border-radius: 999px;
+            padding: 0.6rem 0.9rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .hero-panel {
+            position: relative;
+            padding: 18px 18px 10px;
+        }
+
+        .panel-shell {
+            background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(246,248,252,0.96));
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .panel-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, #f5faf8, #edf5ff);
+            padding: 20px 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mini-callout {
+            color: var(--muted);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .badge {
+            background: rgba(34, 197, 94, 0.12);
+            color: var(--primary-dark);
+            border: 1px solid rgba(22, 163, 74, 0.14);
+            font-weight: 800;
+            font-size: 0.75rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 999px;
+        }
+
+        .dash {
+            padding: 22px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 16px 18px;
+            box-shadow: 0 10px 22px rgba(15, 23, 42, 0.03);
+        }
+
+        .project-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .project-tag {
+            font-weight: 800;
+            color: var(--secondary);
+            font-size: 0.94rem;
+        }
+
+        .price {
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .request {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 0.82rem;
+            margin-top: 16px;
+            font-weight: 700;
+        }
+
+        .avatar-row {
+            display: flex;
+            align-items: center;
+            margin-top: 14px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-weight: 800;
+            margin-left: -8px;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+        }
+
+        .avatar:first-child { margin-left: 0; }
+        .a1 { background: linear-gradient(135deg, #0f172a, #475569); }
+        .a2 { background: linear-gradient(135deg, #14a26b, #4ade80); }
+        .a3 { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+
+        .trust-strip {
+            text-align: center;
+            padding: 2px 0 18px;
+        }
+
+        .trust-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .trust-item {
+            background: rgba(255,255,255,0.72);
+            border: 1px solid var(--border);
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            color: #6c7d90;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            box-shadow: 0 8px 16px rgba(15, 23, 42, 0.02);
+        }
+
+        .stats-strip {
+            margin-top: 8px;
+            padding: 8px 0 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .stat {
+            background: rgba(255,255,255,0.8);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 22px 24px;
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.03);
+        }
+
+        .stat strong {
+            display: block;
+            font-size: clamp(1.9rem, 2vw, 2.6rem);
+            letter-spacing: -0.06em;
+            margin-bottom: 6px;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        section {
+            padding: 34px 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 3vw, 3rem);
+            line-height: 1.04;
+            letter-spacing: -0.06em;
+            margin: 0;
+        }
+
+        .muted-box {
+            color: var(--muted);
+            font-size: 0.94rem;
+            font-weight: 700;
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 26px;
+        }
+
+        .filter-btn {
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.7);
+            color: var(--muted);
+            padding: 0.7rem 1rem;
+            border-radius: 999px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
+        }
+
+        .chatbot-widget {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .chatbot-panel {
+            width: min(340px, calc(100vw - 32px));
+            background: rgba(255,255,255,0.97);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(18px) scale(0.96);
+            pointer-events: none;
+            transition: all 0.22s ease;
+        }
+
+        .chatbot-widget.open .chatbot-panel {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .chatbot-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--secondary), #1d4ed8);
+            color: white;
+            padding: 14px 16px;
+        }
+
+        .chatbot-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 0.96rem;
+        }
+
+        .chatbot-avatar {
+            width: 28px;
+            height: 28px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.18);
+            font-size: 0.8rem;
+        }
+
+        .chatbot-status {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
+        }
+
+        .chatbot-body {
+            padding: 16px;
+            background: linear-gradient(180deg, #f8fbff, #ffffff);
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 12px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .message.bot {
+            background: #edf6ff;
+            color: var(--secondary);
+            border-top-left-radius: 6px;
+        }
+
+        .message.user {
+            margin-left: auto;
+            background: linear-gradient(135deg, var(--primary), #22c55e);
+            color: white;
+            border-top-right-radius: 6px;
+        }
+
+        .chatbot-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .chatbot-option {
+            background: white;
+            border: 1px solid var(--border);
+            color: var(--secondary);
+            border-radius: 999px;
+            padding: 8px 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .chatbot-input-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            border-top: 1px solid rgba(15,23,42,0.08);
+            padding-top: 12px;
+        }
+
+        .chatbot-input {
+            flex: 1;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 999px;
+            padding: 10px 12px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .chatbot-send {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 12px 20px rgba(34, 197, 94, 0.22);
+        }
+
+        .chatbot-toggle {
+            width: 64px;
+            height: 64px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #10b981);
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 20px 36px rgba(16, 185, 129, 0.35);
+            display: grid;
+            place-items: center;
+        }
+
+        .chatbot-toggle:hover { transform: translateY(-2px); }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .task-card {
+            background: rgba(255,255,255,0.82);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 12px 25px rgba(15, 23, 42, 0.04);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .task-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 32px rgba(15, 23, 42, 0.08);
+        }
+
+        .task-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .task-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.45rem 0.7rem;
+            font-size: 0.74rem;
+            font-weight: 800;
+            border-radius: 999px;
+            background: #edf4ff;
+            color: #3057c5;
+        }
+
+        .task-card h3 {
+            margin: 0 0 10px;
+            font-size: 1.3rem;
+            letter-spacing: -0.04em;
+        }
+
+        .task-card p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.6;
+            font-size: 0.94rem;
+        }
+
+        .task-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.83rem;
+            font-weight: 700;
+        }
+
+        .task-price {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .backend-shell {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .backend-panel,
+        .backend-ops {
+            background: rgba(255,255,255,0.9);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.04);
+            padding: 22px;
+        }
+
+        .backend-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .backend-card {
+            background: linear-gradient(180deg, #f9fbff, #ffffff);
+            border: 1px solid rgba(15, 23, 42, 0.07);
+            border-radius: 18px;
+            padding: 16px;
+        }
+
+        .backend-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .service-name {
+            font-weight: 800;
+            font-size: 0.96rem;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 999px;
+            padding: 0.38rem 0.7rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+
+        .status-pill::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+            background: currentColor;
+        }
+
+        .status-good {
+            background: rgba(34, 197, 94, 0.12);
+            color: #166534;
+        }
+
+        .status-warn {
+            background: rgba(251, 191, 36, 0.12);
+            color: #92400e;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .backend-ops h3 {
+            margin: 0 0 14px;
+            font-size: 1.2rem;
+            letter-spacing: -0.04em;
+        }
+
+        .queue-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .queue-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .queue-item strong {
+            color: var(--secondary);
+        }
+
+        .support-console {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 22px;
+            margin-top: 18px;
+        }
+
+        .console-panel {
+            background: rgba(255,255,255,0.9);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: 0 12px 25px rgba(15, 23, 42, 0.04);
+            padding: 20px;
+        }
+
+        .console-panel h3 {
+            margin: 0 0 16px;
+            font-size: 1.2rem;
+            letter-spacing: -0.04em;
+        }
+
+        .ticket-row {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 0.7fr 0.7fr;
+            gap: 10px;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .ticket-row:first-of-type {
+            font-weight: 800;
+            color: var(--secondary);
+            padding-top: 0;
+        }
+
+        .ticket-tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.38rem 0.7rem;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.72rem;
+        }
+
+        .tag-urgent { background: rgba(239, 68, 68, 0.12); color: #b91c1c; }
+        .tag-high { background: rgba(251, 191, 36, 0.12); color: #92400e; }
+        .tag-normal { background: rgba(34, 197, 94, 0.12); color: #166534; }
+
+        .mini-stats {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .mini-card {
+            background: linear-gradient(180deg, #f8fbff, #ffffff);
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            border-radius: 16px;
+            padding: 12px 14px;
+        }
+
+        .mini-card strong {
+            display: block;
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+            letter-spacing: -0.05em;
+        }
+
+        .mini-card span {
+            color: var(--muted);
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .support-dashboard {
+            margin-top: 18px;
+            padding: 6px 0 0;
+        }
+
+        .dashboard-shell {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 22px;
+            background: rgba(255,255,255,0.9);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.06);
+            overflow: hidden;
+        }
+
+        .dashboard-sidebar {
+            background: linear-gradient(180deg, #0f172a, #111827);
+            color: white;
+            padding: 22px 18px;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 26px;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+        }
+
+        .sidebar-brand .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            font-size: 0.96rem;
+            box-shadow: none;
+        }
+
+        .nav-panel {
+            display: grid;
+            gap: 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(148, 163, 184, 0.08);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.84rem;
+            color: rgba(255,255,255,0.82);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.22), rgba(59, 130, 246, 0.12));
+            border-color: rgba(74, 222, 128, 0.24);
+            color: white;
+        }
+
+        .pill-count {
+            min-width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            display: grid;
+            place-items: center;
+            font-size: 0.72rem;
+            font-weight: 800;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .dashboard-main {
+            padding: 22px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .dashboard-header h3 {
+            margin: 0;
+            font-size: 1.7rem;
+            letter-spacing: -0.05em;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-shell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 999px;
+            padding: 0.8rem 0.95rem;
+            color: var(--muted);
+            width: min(260px, 100%);
+        }
+
+        .search-shell input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 0.88rem;
+            color: var(--secondary);
+        }
+
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 999px;
+            padding: 0.6rem 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #0f172a, #4b5563);
+            color: white;
+            font-size: 0.72rem;
+        }
+
+        .dashboard-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .metric-box {
+            background: linear-gradient(180deg, #f8fbff, #ffffff);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 18px;
+            padding: 16px;
+        }
+
+        .metric-box span {
+            display: block;
+            color: var(--muted);
+            font-size: 0.76rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .metric-box strong {
+            display: block;
+            font-size: 1.8rem;
+            letter-spacing: -0.06em;
+        }
+
+        .metric-box small {
+            display: inline-block;
+            margin-top: 8px;
+            color: #166534;
+            font-weight: 800;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 18px;
+        }
+
+        .table-card,
+        .activity-card {
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 22px;
+            padding: 18px;
+        }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .card-head h4 {
+            margin: 0;
+            font-size: 1.05rem;
+            letter-spacing: -0.04em;
+        }
+
+        .pill-button {
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            background: #f8fafc;
+            color: var(--muted);
+            border-radius: 999px;
+            padding: 0.5rem 0.8rem;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        .ticket-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+        }
+
+        .ticket-table th,
+        .ticket-table td {
+            text-align: left;
+            padding: 12px 6px;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+            color: var(--muted);
+        }
+
+        .ticket-table th {
+            color: var(--secondary);
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .ticket-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .customer-name {
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .status-label {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            padding: 0.35rem 0.7rem;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+
+        .status-open { background: rgba(59,130,246,0.1); color: #1d4ed8; }
+        .status-review { background: rgba(251,191,36,0.12); color: #92400e; }
+        .status-solved { background: rgba(34,197,94,0.12); color: #166534; }
+
+        .activity-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+        }
+
+        .activity-item:last-child { border-bottom: none; }
+
+        .activity-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-top: 6px;
+            background: var(--primary);
+            box-shadow: 0 0 0 5px rgba(34,197,94,0.12);
+        }
+
+        .activity-item strong {
+            display: block;
+            color: var(--secondary);
+            margin-bottom: 3px;
+        }
+
+        .activity-item span {
+            color: var(--muted);
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+
+        .feature {
+            background: rgba(255,255,255,0.88);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 24px 22px;
+            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.02);
+        }
+
+        .icon-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #ebfff5, #e6f0ff);
+            color: var(--primary-dark);
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+            font-weight: 800;
+        }
+
+        .feature h3 {
+            margin: 0 0 9px;
+            font-size: 1.2rem;
+            letter-spacing: -0.04em;
+        }
+
+        .feature p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .talent {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.02), rgba(34, 197, 94, 0.04));
+        }
+
+        .talent-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .talent-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.04);
+        }
+
+        .profile-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            color: white;
+            background: linear-gradient(135deg, var(--secondary), #475569);
+        }
+
+        .profile-info h3 {
+            margin: 0;
+            font-size: 1.15rem;
+        }
+
+        .profile-info span {
+            display: block;
+            color: var(--muted);
+            margin-top: 4px;
+            font-size: 0.82rem;
+        }
+
+        .star {
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 18px 0 14px;
+        }
+
+        .skill {
+            font-size: 0.75rem;
+            padding: 0.5rem 0.7rem;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: #f8fafc;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .talent-card .btn {
+            width: 100%;
+        }
+
+        .cta {
+            padding: 26px 0 90px;
+        }
+
+        .cta-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 30px 28px;
+            background: linear-gradient(135deg, #0f172a, #1f2937 50%, #0f4c3a);
+            border-radius: 28px;
+            color: white;
+            box-shadow: 0 20px 44px rgba(15, 23, 42, 0.2);
+        }
+
+        .cta-box h3 {
+            margin: 0 0 8px;
+            font-size: clamp(1.8rem, 2vw, 2.8rem);
+            letter-spacing: -0.06em;
+        }
+
+        .cta-box p {
+            margin: 0;
+            color: rgba(255,255,255,0.8);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            background: rgba(255,255,255,0.55);
+            padding: 24px 0 60px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: center;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 980px) {
+            .hero-grid,
+            .task-grid,
+            .feature-grid,
+            .talent-grid,
+            .backend-shell,
+            .backend-list,
+            .dashboard-metrics,
+            .dashboard-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .nav-links { display: none; }
+            .hero-grid { grid-template-columns: 1fr; }
+            .backend-shell { grid-template-columns: 1fr; }
+            .dashboard-shell { grid-template-columns: 1fr; }
+            .cta-box { flex-direction: column; align-items: flex-start; }
+        }
+
+        @media (max-width: 640px) {
+            .nav { min-height: 70px; }
+            .nav-actions .btn-ghost { display: none; }
+            .stats, .task-grid, .feature-grid, .talent-grid, .backend-list, .dashboard-metrics { grid-template-columns: 1fr; }
+
+            .search-box {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 12px;
+            }
+
+            .search-box .btn { width: 100%; }
+            .section-head { flex-direction: column; align-items: flex-start; }
+            .footer-inner { flex-direction: column; align-items: flex-start; }
+            .backend-shell, .dashboard-grid { grid-template-columns: 1fr; }
+            .dashboard-header { flex-direction: column; align-items: flex-start; }
+            .header-actions { width: 100%; flex-wrap: wrap; }
+            .search-shell { width: 100%; }
+            .chatbot-widget { right: 16px; bottom: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="container nav">
+            <div class="brand" aria-label="TaskHive home">
+                <span class="brand-mark">T</span>
+                <span>TaskHive</span>
+            </div>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#discover">Find work</a>
+                <a href="#tasks">Tasks</a>
+                <a href="#how">How it works</a>
+                <a href="#talent">Talent</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a class="btn btn-small btn-ghost" href="#" data-auth-open="login">Log in</a>
+                <a class="btn btn-small btn-primary" href="#" data-auth-open="signup">Join now</a>
+                <button class="btn btn-small btn-ghost hidden" type="button" id="logoutButton">Logout</button>
+                <span class="auth-status" id="authStatus">Signed in</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <div class="eyebrow">Global network of vetted experts</div>
+                    <h1>Hire the right task partner for your next win.</h1>
+                    <p>
+                        From design and development to marketing and admin, TaskHive helps businesses
+                        source skilled professionals faster and more securely than ever before.
+                    </p>
+
+                    <div class="search-box" aria-label="Search tasks">
+                        <input type="text" placeholder="Search for services, projects, or skills" aria-label="Search for services" />
+                        <button class="btn btn-primary" type="button">Search</button>
+                    </div>
+
+                    <div class="chips" aria-label="Popular searches">
+                        <span class="chip">Website design</span>
+                        <span class="chip">Mobile apps</span>
+                        <span class="chip">Brand identity</span>
+                        <span class="chip">Data analysis</span>
+                    </div>
+
+                    <div id="signedInPanel" class="signed-in-panel hidden" aria-live="polite">
+                        <div class="welcome-meta">
+                            <strong id="signedInGreeting">Welcome</strong>
+                            <span>Ready to post a new task?</span>
+                        </div>
+                        <button class="btn btn-primary" type="button" data-task-open="true">Post a task</button>
+                    </div>
+                </div>
+
+                <div class="hero-panel" aria-label="Featured work dashboard">
+                    <div class="panel-shell">
+                        <div class="panel-top">
+                            <span class="mini-callout">Live project board</span>
+                            <span class="badge">Top rated</span>
+                        </div>
+
+                        <div class="dash">
+                            <div class="dash-row">
+                                <div class="project-card">
+                                    <div class="project-head">
+                                        <span class="project-tag">E-commerce redesign</span>
+                                        <span class="price">GH₵1,240</span>
+                                    </div>
+                                    <div class="request">
+                                        <span>12 proposals</span>
+                                        <span>4 days left</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="project-card">
+                                <div class="project-head">
+                                    <span class="project-tag">App development sprint</span>
+                                    <span class="price">GH₵2,800</span>
+                                </div>
+                                <div class="avatar-row" aria-label="Top freelancers">
+                                    <span class="avatar a1">L</span>
+                                    <span class="avatar a2">A</span>
+                                    <span class="avatar a3">J</span>
+                                </div>
+                                <div class="request">
+                                    <span>5 experts online</span>
+                                    <span>98% match</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="trust-strip">
+            <div class="container">
+                <div class="muted-box">Trusted by freelancers and teams from</div>
+                <div class="trust-row" aria-label="Brand trust">
+                    <span class="trust-item">Slack</span>
+                    <span class="trust-item">Notion</span>
+                    <span class="trust-item">Stripe</span>
+                    <span class="trust-item">Shopify</span>
+                    <span class="trust-item">Dropbox</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="trust-strip">
+            <div class="container">
+                <div class="muted-box">Trusted by freelancers and teams from</div>
+                <div class="trust-row" aria-label="Brand trust">
+                    <span class="trust-item">Slack</span>
+                    <span class="trust-item">Notion</span>
+                    <span class="trust-item">Stripe</span>
+                    <span class="trust-item">Shopify</span>
+                    <span class="trust-item">Dropbox</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-strip">
+            <div class="container stats">
+                <div class="stat">
+                    <strong>15K+</strong>
+                    <span>Projects launched this month</span>
+                </div>
+                <div class="stat">
+                    <strong>4.9/5</strong>
+                    <span>Average client satisfaction</span>
+                </div>
+                <div class="stat">
+                    <strong>90%</strong>
+                    <span>Repeat clients and referrals</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="tasks">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>Popular tasks</h2>
+                    </div>
+                    <div class="muted-box">Trusted by teams of all sizes</div>
+                </div>
+
+                <div class="filter-row" aria-label="Task categories">
+                    <button class="filter-btn active" type="button" data-filter="all">All</button>
+                    <button class="filter-btn" type="button" data-filter="design">Design</button>
+                    <button class="filter-btn" type="button" data-filter="development">Development</button>
+                    <button class="filter-btn" type="button" data-filter="marketing">Marketing</button>
+                    <button class="filter-btn" type="button" data-filter="writing">Writing</button>
+                </div>
+
+                <div class="task-grid">
+                    <article class="task-card" data-category="design">
+                        <div class="task-top">
+                            <span class="task-badge">Design</span>
+                            <span class="star">★ 4.9</span>
+                        </div>
+                        <h3>Landing page redesign</h3>
+                        <p>Refresh an e-commerce landing page with better conversion-focused UX and mobile polish.</p>
+                        <div class="task-meta">
+                            <span>8 bids</span>
+                            <span class="task-price">GH₵680</span>
+                        </div>
+                    </article>
+
+                    <article class="task-card" data-category="development">
+                        <div class="task-top">
+                            <span class="task-badge">Development</span>
+                            <span class="star">★ 5.0</span>
+                        </div>
+                        <h3>Build a custom dashboard</h3>
+                        <p>Create a clean admin dashboard with filters, charts, and secure user authentication.</p>
+                        <div class="task-meta">
+                            <span>15 bids</span>
+                            <span class="task-price">GH₵1,420</span>
+                        </div>
+                    </article>
+
+                    <article class="task-card" data-category="marketing">
+                        <div class="task-top">
+                            <span class="task-badge">Marketing</span>
+                            <span class="star">★ 4.8</span>
+                        </div>
+                        <h3>Paid ads optimization</h3>
+                        <p>Audit and improve campaign performance across Meta, Google, and LinkedIn channels.</p>
+                        <div class="task-meta">
+                            <span>11 bids</span>
+                            <span class="task-price">GH₵940</span>
+                        </div>
+                    </article>
+
+                    <article class="task-card" data-category="writing">
+                        <div class="task-top">
+                            <span class="task-badge">Writing</span>
+                            <span class="star">★ 4.9</span>
+                        </div>
+                        <h3>Content strategy package</h3>
+                        <p>Plan a 90-day SEO content strategy with topic clusters, briefs, and conversion copy.</p>
+                        <div class="task-meta">
+                            <span>9 bids</span>
+                            <span class="task-price">GH₵510</span>
+                        </div>
+                    </article>
+
+                    <article class="task-card" data-category="development">
+                        <div class="task-top">
+                            <span class="task-badge">Development</span>
+                            <span class="star">★ 5.0</span>
+                        </div>
+                        <h3>Mobile app onboarding flow</h3>
+                        <p>Design and implement an onboarding sequence that improves activation and retention.</p>
+                        <div class="task-meta">
+                            <span>18 bids</span>
+                            <span class="task-price">GH₵1,150</span>
+                        </div>
+                    </article>
+
+                    <article class="task-card" data-category="design">
+                        <div class="task-top">
+                            <span class="task-badge">Design</span>
+                            <span class="star">★ 4.7</span>
+                        </div>
+                        <h3>Brand identity kit</h3>
+                        <p>Design a polished visual identity package including logo, typography, and brand system.</p>
+                        <div class="task-meta">
+                            <span>12 bids</span>
+                            <span class="task-price">GH₵860</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="how">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>How it works</h2>
+                    </div>
+                    <div class="muted-box">Simple, secure, scalable</div>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature">
+                        <div class="icon-box">1</div>
+                        <h3>Post your task</h3>
+                        <p>Share your goal, timeline, and budget so the right experts can respond with relevant proposals.</p>
+                    </div>
+
+                    <div class="feature">
+                        <div class="icon-box">2</div>
+                        <h3>Review talent</h3>
+                        <p>Compare portfolios, ratings, skills, and work history before hiring someone you trust.</p>
+                    </div>
+
+                    <div class="feature">
+                        <div class="icon-box">3</div>
+                        <h3>Pay with confidence</h3>
+                        <p>Track milestones, approve work, and pay securely through an escrow-style process.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="backend-services" id="backend">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>Backend support infrastructure</h2>
+                    </div>
+                    <div class="muted-box">Monitoring, auth, billing, and ticket APIs</div>
+                </div>
+
+                <div class="backend-shell">
+                    <div class="backend-panel">
+                        <div class="muted-box">Live services</div>
+                        <div class="backend-list">
+                            <div class="backend-card">
+                                <div class="backend-top">
+                                    <span class="service-name">Auth API</span>
+                                    <span class="status-pill status-good">Healthy</span>
+                                </div>
+                                <div class="metric-row"><span>Uptime</span><strong>99.98%</strong></div>
+                                <div class="metric-row"><span>Latency</span><strong>142ms</strong></div>
+                            </div>
+
+                            <div class="backend-card">
+                                <div class="backend-top">
+                                    <span class="service-name">Billing</span>
+                                    <span class="status-pill status-good">Healthy</span>
+                                </div>
+                                <div class="metric-row"><span>Uptime</span><strong>99.97%</strong></div>
+                                <div class="metric-row"><span>Queue</span><strong>12 txn</strong></div>
+                            </div>
+
+                            <div class="backend-card">
+                                <div class="backend-top">
+                                    <span class="service-name">Ticketing</span>
+                                    <span class="status-pill status-good">Healthy</span>
+                                </div>
+                                <div class="metric-row"><span>Uptime</span><strong>99.99%</strong></div>
+                                <div class="metric-row"><span>New tickets</span><strong>34</strong></div>
+                            </div>
+
+                            <div class="backend-card">
+                                <div class="backend-top">
+                                    <span class="service-name">Messaging</span>
+                                    <span class="status-pill status-warn">Degraded</span>
+                                </div>
+                                <div class="metric-row"><span>Uptime</span><strong>98.9%</strong></div>
+                                <div class="metric-row"><span>Retries</span><strong>27</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="backend-ops">
+                        <h3>Operations queue</h3>
+                        <div class="queue-list">
+                            <div class="queue-item"><strong>Refund review</strong><span>8 pending</span></div>
+                            <div class="queue-item"><strong>Escalations</strong><span>3 urgent</span></div>
+                            <div class="queue-item"><strong>Webhook retries</strong><span>16 failed</span></div>
+                            <div class="queue-item"><strong>Identity checks</strong><span>11 active</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="support-operations" id="support-ops">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>Support operations console</h2>
+                    </div>
+                    <div class="muted-box">Live queue and issue resolution</div>
+                </div>
+
+                <div class="support-console">
+                    <div class="console-panel">
+                        <h3>Priority ticket queue</h3>
+                        <div class="ticket-row">
+                            <span>Customer</span>
+                            <span>Issue</span>
+                            <span>Priority</span>
+                            <span>SLA</span>
+                        </div>
+                        <div class="ticket-row">
+                            <span>Olivia M.</span>
+                            <span>Refund delay</span>
+                            <span><span class="ticket-tag tag-urgent">Urgent</span></span>
+                            <span>02h</span>
+                        </div>
+                        <div class="ticket-row">
+                            <span>Daniel K.</span>
+                            <span>Charge failure</span>
+                            <span><span class="ticket-tag tag-high">High</span></span>
+                            <span>04h</span>
+                        </div>
+                        <div class="ticket-row">
+                            <span>Rina P.</span>
+                            <span>Login loop</span>
+                            <span><span class="ticket-tag tag-normal">Normal</span></span>
+                            <span>08h</span>
+                        </div>
+                    </div>
+
+                    <div class="console-panel">
+                        <h3>Resolution metrics</h3>
+                        <div class="mini-stats">
+                            <div class="mini-card">
+                                <strong>96%</strong>
+                                <span>First response</span>
+                            </div>
+                            <div class="mini-card">
+                                <strong>3.2h</strong>
+                                <span>Avg. resolution</span>
+                            </div>
+                            <div class="mini-card">
+                                <strong>72</strong>
+                                <span>Open cases</span>
+                            </div>
+                            <div class="mini-card">
+                                <strong>14</strong>
+                                <span>Escalations</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="talent" id="talent">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>Top talent in demand</h2>
+                    </div>
+                    <div class="muted-box">Available for hire right now</div>
+                </div>
+
+                <div class="talent-grid">
+                    <div class="talent-card">
+                        <div class="profile-head">
+                            <div class="profile">
+                                <div class="profile-avatar">MS</div>
+                                <div class="profile-info">
+                                    <h3>Mary S.</h3>
+                                    <span>Product Designer</span>
+                                </div>
+                            </div>
+                            <span class="star">★ 4.9</span>
+                        </div>
+                        <div class="skill-list">
+                            <span class="skill">UX/UI</span>
+                            <span class="skill">Figma</span>
+                            <span class="skill">Research</span>
+                        </div>
+                        <a href="#" class="btn btn-primary">Hire now</a>
+                    </div>
+
+                    <div class="talent-card">
+                        <div class="profile-head">
+                            <div class="profile">
+                                <div class="profile-avatar" style="background: linear-gradient(135deg, #14a26b, #4ad49d);">AK</div>
+                                <div class="profile-info">
+                                    <h3>Arif K.</h3>
+                                    <span>Full-Stack Developer</span>
+                                </div>
+                            </div>
+                            <span class="star">★ 5.0</span>
+                        </div>
+                        <div class="skill-list">
+                            <span class="skill">React</span>
+                            <span class="skill">Node</span>
+                            <span class="skill">APIs</span>
+                        </div>
+                        <a href="#" class="btn btn-primary">Hire now</a>
+                    </div>
+
+                    <div class="talent-card">
+                        <div class="profile-head">
+                            <div class="profile">
+                                <div class="profile-avatar" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">DL</div>
+                                <div class="profile-info">
+                                    <h3>Dina L.</h3>
+                                    <span>Growth Marketer</span>
+                                </div>
+                            </div>
+                            <span class="star">★ 4.8</span>
+                        </div>
+                        <div class="skill-list">
+                            <span class="skill">SEO</span>
+                            <span class="skill">Ads</span>
+                            <span class="skill">Funnels</span>
+                        </div>
+                        <a href="#" class="btn btn-primary">Hire now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="support-dashboard">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>Support dashboard</h2>
+                    </div>
+                    <div class="muted-box">Agent operations overview</div>
+                </div>
+
+                <div class="dashboard-shell">
+                    <aside class="dashboard-sidebar">
+                        <div class="sidebar-brand">
+                            <span class="brand-mark">T</span>
+                            <span>TaskHive</span>
+                        </div>
+
+                        <div class="nav-panel">
+                            <div class="nav-item active"><span>Overview</span><span class="pill-count">9</span></div>
+                            <div class="nav-item"><span>Tickets</span><span class="pill-count">32</span></div>
+                            <div class="nav-item"><span>Billing</span><span class="pill-count">12</span></div>
+                            <div class="nav-item"><span>Agents</span><span class="pill-count">7</span></div>
+                            <div class="nav-item"><span>Reports</span><span class="pill-count">4</span></div>
+                        </div>
+                    </aside>
+
+                    <div class="dashboard-main">
+                        <div class="dashboard-header">
+                            <h3>Support center</h3>
+                            <div class="header-actions">
+                                <label class="search-shell" aria-label="Search tickets">
+                                    <span>⌕</span>
+                                    <input type="text" placeholder="Search tickets" />
+                                </label>
+                                <div class="user-chip" id="dashboardUserChip">
+                                    <span class="user-avatar">AS</span>
+                                    <span>Asha S.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-metrics">
+                            <div class="metric-box">
+                                <span>Open tasks</span>
+                                <strong id="metricOpenTasks">0</strong>
+                                <small id="metricOpenNote">Live queue</small>
+                            </div>
+                            <div class="metric-box">
+                                <span>Resolved</span>
+                                <strong id="metricResolvedRate">0%</strong>
+                                <small id="metricResolvedNote">Updated live</small>
+                            </div>
+                            <div class="metric-box">
+                                <span>Avg. reply</span>
+                                <strong id="metricAvgReply">18m</strong>
+                                <small id="metricReplyNote">Below SLA</small>
+                            </div>
+                            <div class="metric-box">
+                                <span>Escalations</span>
+                                <strong id="metricEscalations">0</strong>
+                                <small id="metricEscalationNote">Live issues</small>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-grid">
+                            <div class="table-card">
+                                <div class="card-head">
+                                    <h4>Saved task submissions</h4>
+                                    <button class="pill-button" type="button">Export</button>
+                                </div>
+
+                                <table class="ticket-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Client</th>
+                                            <th>Task</th>
+                                            <th>Category</th>
+                                            <th>Budget</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="taskTableBody">
+                                        <tr>
+                                            <td colspan="5" class="customer-name">Loading tasks...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="activity-card">
+                                <div class="card-head">
+                                    <h4>Recent activity</h4>
+                                </div>
+
+                                <div class="activity-list">
+                                    <div class="activity-item">
+                                        <span class="activity-dot"></span>
+                                        <div>
+                                            <strong>Billing issue resolved</strong>
+                                            <span>Finance team cleared a duplicate card charge for client A. W.</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="activity-item">
+                                        <span class="activity-dot"></span>
+                                        <div>
+                                            <strong>Webhook retry queued</strong>
+                                            <span>Queue flush started after endpoint signature mismatch on API v2.</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="activity-item">
+                                        <span class="activity-dot"></span>
+                                        <div>
+                                            <strong>Identity check passed</strong>
+                                            <span>Verification service returned clean results for 21 pending accounts.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="cta-box">
+                    <div>
+                        <h3>Ready to turn your next task into momentum?</h3>
+                        <p>Access a trusted network of specialists and get work done faster.</p>
+                    </div>
+                    <button class="btn btn-primary hidden" type="button" data-task-open="true">Post a task</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="task-modal" id="taskModal" aria-modal="true" role="dialog" aria-labelledby="taskTitle">
+        <div class="task-card-modal">
+            <button class="task-close" type="button" aria-label="Close task form">×</button>
+            <div class="auth-header">
+                <h3 id="taskTitle">Post a task</h3>
+            </div>
+
+            <form id="taskForm" class="task-form" novalidate>
+                <div class="field-group">
+                    <label for="taskTitleInput">Task title</label>
+                    <input id="taskTitleInput" name="taskTitle" type="text" placeholder="Website redesign" required />
+                </div>
+                <div class="field-group">
+                    <label for="taskCategory">Category</label>
+                    <select id="taskCategory" name="taskCategory" required>
+                        <option value="">Select category</option>
+                        <option value="design">Design</option>
+                        <option value="development">Development</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="writing">Writing</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="taskBudget">Budget</label>
+                    <input id="taskBudget" name="taskBudget" type="text" placeholder="GH₵500 - GH₵1,000" required />
+                </div>
+                <div class="field-group">
+                    <label for="taskDescription">Description</label>
+                    <textarea id="taskDescription" name="taskDescription" placeholder="Describe the task, goals, timeline, and requirements..." required></textarea>
+                </div>
+                <button class="auth-submit" type="submit">Save task</button>
+                <div id="taskMessage" class="auth-message" aria-live="polite"></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="auth-modal" id="authModal" aria-modal="true" role="dialog" aria-labelledby="authTitle">
+        <div class="auth-card">
+            <button class="auth-close" type="button" aria-label="Close authentication form">×</button>
+            <div class="auth-header">
+                <h3 id="authTitle">Welcome</h3>
+            </div>
+
+            <div class="auth-tabs" aria-label="Auth mode switcher">
+                <button class="auth-tab active" type="button" data-auth-tab="login">Log in</button>
+                <button class="auth-tab" type="button" data-auth-tab="signup">Sign up</button>
+            </div>
+
+            <form id="loginForm" class="auth-form active" novalidate>
+                <div class="field-group">
+                    <label for="loginEmail">Email</label>
+                    <input id="loginEmail" name="loginEmail" type="email" placeholder="you@example.com" required />
+                </div>
+                <div class="field-group">
+                    <label for="loginPassword">Password</label>
+                    <input id="loginPassword" name="loginPassword" type="password" placeholder="Enter your password" required />
+                </div>
+                <button class="auth-submit" type="submit">Log in</button>
+            </form>
+
+            <form id="signupForm" class="auth-form" novalidate>
+                <div class="field-group">
+                    <label for="signupName">Full name</label>
+                    <input id="signupName" name="signupName" type="text" placeholder="Your full name" required />
+                </div>
+                <div class="field-group">
+                    <label for="signupEmail">Email</label>
+                    <input id="signupEmail" name="signupEmail" type="email" placeholder="you@example.com" required />
+                </div>
+                <div class="field-group">
+                    <label for="signupPassword">Password</label>
+                    <input id="signupPassword" name="signupPassword" type="password" placeholder="Create a secure password" required />
+                </div>
+                <button class="auth-submit" type="submit">Create account</button>
+            </form>
+
+            <div id="authMessage" class="auth-message" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-inner">
+            <div class="brand" aria-label="TaskHive footer logo">
+                <span class="brand-mark">T</span>
+                <span>TaskHive</span>
+            </div>
+
+            <div class="footer-links">
+                <span>Privacy</span>
+                <span>Terms</span>
+                <span>Support</span>
+                <span>Contact</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="chatbot-widget" id="chatbotWidget">
+        <div class="chatbot-panel" id="chatbotPanel" aria-live="polite">
+            <div class="chatbot-header">
+                <div class="chatbot-title">
+                    <span class="chatbot-avatar">AI</span>
+                    <span>TaskHive Support</span>
+                </div>
+                <span class="chatbot-status" aria-label="online"></span>
+            </div>
+
+            <div class="chatbot-body">
+                <div class="message bot">Hi! I can help with hiring, payments, disputes, and onboarding.</div>
+
+                <div class="chatbot-options">
+                    <button class="chatbot-option" type="button">How it works</button>
+                    <button class="chatbot-option" type="button">Payment help</button>
+                    <button class="chatbot-option" type="button">Report issue</button>
+                </div>
+
+                <div class="message user">How do I get started?</div>
+                <div class="message bot">Create a profile, post a task, review proposals, and confirm the milestone when you're ready.</div>
+
+                <div class="chatbot-input-row">
+                    <input class="chatbot-input" type="text" placeholder="Type your message..." aria-label="Type your message" />
+                    <button class="chatbot-send" type="button" aria-label="Send message">➤</button>
+                </div>
+            </div>
+        </div>
+
+        <button class="chatbot-toggle" type="button" id="chatbotToggle" aria-label="Open support chat">✦</button>
+    </div>
+
+    <script>
+        const buttons = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.task-card');
+
+        buttons.forEach((button) => {
+            button.addEventListener('click', () => {
+                const filter = button.dataset.filter;
+
+                buttons.forEach((btn) => btn.classList.toggle('active', btn === button));
+
+                cards.forEach((card) => {
+                    const match = filter === 'all' || card.dataset.category === filter;
+                    card.style.display = match ? 'block' : 'none';
+                });
+            });
+        });
+
+        const SESSION_KEY = 'taskHiveSession';
+        const API_BASE = 'http://localhost:8000';
+
+        const authModal = document.getElementById('authModal');
+        const authStatus = document.getElementById('authStatus');
+        const dashboardUserChip = document.getElementById('dashboardUserChip');
+        const logoutButton = document.getElementById('logoutButton');
+        const signedInPanel = document.getElementById('signedInPanel');
+        const signedInGreeting = document.getElementById('signedInGreeting');
+        const taskButtons = document.querySelectorAll('[data-task-open]');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const authForms = {
+            login: document.getElementById('loginForm'),
+            signup: document.getElementById('signupForm')
+        };
+        const authMessage = document.getElementById('authMessage');
+        const taskModal = document.getElementById('taskModal');
+        const taskForm = document.getElementById('taskForm');
+        const taskMessage = document.getElementById('taskMessage');
+
+        const setAuthMessage = (text, type = 'success') => {
+            authMessage.textContent = text;
+            authMessage.className = `auth-message ${type}`;
+        };
+
+        const renderTaskRows = (tasks = []) => {
+            const tableBody = document.getElementById('taskTableBody');
+            if (!tableBody) return;
+
+            if (!tasks.length) {
+                tableBody.innerHTML = '<tr><td colspan="5" class="customer-name">No tasks yet. Post a task to get started.</td></tr>';
+                return;
+            }
+
+            tableBody.innerHTML = tasks.map((task) => {
+                const category = task.category || 'General';
+                const budget = task.budget || 'Not set';
+                const statusClass = task.status === 'Review' ? 'status-review' : task.status === 'Solved' ? 'status-solved' : 'status-open';
+                const statusLabel = task.status || 'New';
+
+                return `
+                    <tr>
+                        <td class="customer-name">${task.user_name || 'Unknown client'}</td>
+                        <td>${task.title || 'Untitled task'}</td>
+                        <td>${category}</td>
+                        <td>${budget}</td>
+                        <td><span class="status-label ${statusClass}">${statusLabel}</span></td>
+                    </tr>
+                `;
+            }).join('');
+        };
+
+        const renderDashboardMetrics = (summary = {}) => {
+            const metrics = summary.metrics || {};
+            const openValue = document.getElementById('metricOpenTasks');
+            const resolved = document.getElementById('metricResolvedRate');
+            const reply = document.getElementById('metricAvgReply');
+            const escalations = document.getElementById('metricEscalations');
+
+            if (openValue) openValue.textContent = metrics.open_tasks ?? '0';
+            if (resolved) resolved.textContent = metrics.resolved_rate ?? '0%';
+            if (reply) reply.textContent = metrics.avg_reply ?? '18m';
+            if (escalations) escalations.textContent = metrics.escalations ?? '0';
+
+            const openNote = document.getElementById('metricOpenNote');
+            const resolvedNote = document.getElementById('metricResolvedNote');
+            const replyNote = document.getElementById('metricReplyNote');
+            const escalationNote = document.getElementById('metricEscalationNote');
+
+            if (openNote) openNote.textContent = 'Live queue';
+            if (resolvedNote) resolvedNote.textContent = 'Updated live';
+            if (replyNote) replyNote.textContent = 'Below SLA';
+            if (escalationNote) escalationNote.textContent = 'Live issues';
+        };
+
+        const loadSavedTasks = async () => {
+            try {
+                const result = await requestJson('/api/dashboard');
+                const tasks = Array.isArray(result?.tasks) ? result.tasks : [];
+                renderTaskRows(tasks);
+                renderDashboardMetrics(result || {});
+            } catch (error) {
+                const tableBody = document.getElementById('taskTableBody');
+                if (tableBody) {
+                    tableBody.innerHTML = '<tr><td colspan="5" class="customer-name">Unable to load tasks right now.</td></tr>';
+                }
+            }
+        };
+
+        const readStore = (key) => {
+            try {
+                const saved = localStorage.getItem(key);
+                return saved ? JSON.parse(saved) : [];
+            } catch (error) {
+                return [];
+            }
+        };
+
+        const writeStore = (key, value) => {
+            localStorage.setItem(key, JSON.stringify(value));
+        };
+
+        const renderSessionState = () => {
+            const session = readStore(SESSION_KEY);
+            const user = Array.isArray(session) && session.length > 0 ? session[0] : null;
+            const hasUser = !!(user && user.name);
+
+            taskButtons.forEach((button) => {
+                button.classList.toggle('hidden', !hasUser);
+            });
+
+            if (logoutButton) {
+                logoutButton.classList.toggle('hidden', !hasUser);
+            }
+
+            if (signedInPanel) {
+                signedInPanel.classList.toggle('visible', hasUser);
+                signedInPanel.classList.toggle('hidden', !hasUser);
+            }
+
+            if (hasUser) {
+                const initials = user.name.split(' ').map((part) => part[0]).slice(0, 2).join('').toUpperCase();
+                authStatus.textContent = `Signed in as ${user.name}`;
+                authStatus.classList.add('visible');
+                if (signedInGreeting) signedInGreeting.textContent = `Welcome, ${user.name}`;
+
+                if (dashboardUserChip) {
+                    const label = dashboardUserChip.querySelector('span:last-child');
+                    const avatar = dashboardUserChip.querySelector('.user-avatar');
+                    if (label) label.textContent = user.name;
+                    if (avatar) avatar.textContent = initials || 'U';
+                }
+            } else {
+                authStatus.textContent = 'Signed in';
+                authStatus.classList.remove('visible');
+                if (signedInGreeting) signedInGreeting.textContent = 'Welcome';
+
+                if (dashboardUserChip) {
+                    const label = dashboardUserChip.querySelector('span:last-child');
+                    const avatar = dashboardUserChip.querySelector('.user-avatar');
+                    if (label) label.textContent = 'Asha S.';
+                    if (avatar) avatar.textContent = 'AS';
+                }
+            }
+        };
+
+        const requestJson = async (endpoint, options = {}) => {
+            const response = await fetch(`${API_BASE}${endpoint}`, {
+                headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+                ...options
+            });
+
+            const parsed = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(parsed.error || 'Request failed');
+            }
+
+            return parsed;
+        };
+
+        const openAuthModal = (mode = 'login') => {
+            authModal.classList.add('show');
+            authTabs.forEach((tab) => tab.classList.toggle('active', tab.dataset.authTab === mode));
+            Object.entries(authForms).forEach(([key, form]) => {
+                form.classList.toggle('active', key === mode);
+            });
+            setAuthMessage('');
+        };
+
+        const closeAuthModal = () => {
+            authModal.classList.remove('show');
+        };
+
+        const openTaskModal = () => {
+            taskModal.classList.add('show');
+            taskMessage.textContent = '';
+        };
+
+        const closeTaskModal = () => {
+            taskModal.classList.remove('show');
+        };
+
+        document.querySelectorAll('[data-auth-open]').forEach((button) => {
+            button.addEventListener('click', (event) => {
+                event.preventDefault();
+                openAuthModal(button.dataset.authOpen);
+            });
+        });
+
+        if (logoutButton) {
+            logoutButton.addEventListener('click', () => {
+                localStorage.removeItem(SESSION_KEY);
+                renderSessionState();
+                setAuthMessage('You have been logged out.', 'success');
+                closeAuthModal();
+            });
+        }
+
+        document.querySelector('.auth-close').addEventListener('click', closeAuthModal);
+        document.querySelector('.task-close').addEventListener('click', closeTaskModal);
+
+        taskButtons.forEach((button) => {
+            button.addEventListener('click', (event) => {
+                event.preventDefault();
+                const session = readStore(SESSION_KEY);
+                const user = Array.isArray(session) && session.length > 0 ? session[0] : null;
+
+                if (!user || !user.name) {
+                    setAuthMessage('Please sign in before posting a task.', 'error');
+                    openAuthModal('login');
+                    return;
+                }
+
+                openTaskModal();
+            });
+        });
+
+        taskModal.addEventListener('click', (event) => {
+            if (event.target === taskModal) {
+                closeTaskModal();
+            }
+        });
+
+        authModal.addEventListener('click', (event) => {
+            if (event.target === authModal) {
+                closeAuthModal();
+            }
+        });
+
+        authTabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                const mode = tab.dataset.authTab;
+                authTabs.forEach((item) => item.classList.toggle('active', item === tab));
+                Object.entries(authForms).forEach(([key, form]) => {
+                    form.classList.toggle('active', key === mode);
+                });
+                setAuthMessage('');
+            });
+        });
+
+        authForms.signup.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value.trim();
+
+            if (!name || !email || !password) {
+                setAuthMessage('Please complete all signup fields.', 'error');
+                return;
+            }
+
+            try {
+                const result = await requestJson('/api/signup', {
+                    method: 'POST',
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                writeStore(SESSION_KEY, [{ name: result.user.name, email: result.user.email }]);
+                renderSessionState();
+                setAuthMessage(result.message || 'Account created successfully.', 'success');
+                authForms.signup.reset();
+                setTimeout(closeAuthModal, 900);
+            } catch (error) {
+                setAuthMessage(error.message, 'error');
+            }
+        });
+
+        authForms.login.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value.trim();
+
+            if (!email || !password) {
+                setAuthMessage('Please enter both your email and password.', 'error');
+                return;
+            }
+
+            try {
+                const result = await requestJson('/api/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ email, password })
+                });
+
+                writeStore(SESSION_KEY, [{ name: result.user.name, email: result.user.email }]);
+                renderSessionState();
+                setAuthMessage(result.message || 'Login successful.', 'success');
+                authForms.login.reset();
+                setTimeout(closeAuthModal, 900);
+            } catch (error) {
+                setAuthMessage(error.message, 'error');
+            }
+        });
+
+        taskForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const session = readStore(SESSION_KEY);
+            const user = Array.isArray(session) && session.length > 0 ? session[0] : null;
+
+            if (!user || !user.name) {
+                taskMessage.textContent = 'Please sign in before posting a task.';
+                taskMessage.className = 'auth-message error';
+                return;
+            }
+
+            const payload = {
+                user_name: user.name,
+                user_email: user.email,
+                title: document.getElementById('taskTitleInput').value.trim(),
+                category: document.getElementById('taskCategory').value,
+                budget: document.getElementById('taskBudget').value.trim(),
+                description: document.getElementById('taskDescription').value.trim()
+            };
+
+            if (!payload.title || !payload.category || !payload.budget || !payload.description) {
+                taskMessage.textContent = 'Please complete all task fields.';
+                taskMessage.className = 'auth-message error';
+                return;
+            }
+
+            try {
+                const result = await requestJson('/api/tasks', {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+
+                taskMessage.textContent = result.message || 'Task saved successfully.';
+                taskMessage.className = 'auth-message success';
+                taskForm.reset();
+                await loadSavedTasks();
+                setTimeout(closeTaskModal, 900);
+            } catch (error) {
+                taskMessage.textContent = error.message;
+                taskMessage.className = 'auth-message error';
+            }
+        });
+
+        renderSessionState();
+        loadSavedTasks();
+
+        const chatbotWidget = document.getElementById('chatbotWidget');
+        const chatbotToggle = document.getElementById('chatbotToggle');
+        const chatbotOptionButtons = document.querySelectorAll('.chatbot-option');
+        const chatInput = document.querySelector('.chatbot-input');
+        const chatSend = document.querySelector('.chatbot-send');
+
+        const backendResponses = {
+            payment: 'Payment gateways are healthy. Please verify your billing profile, and if the issue continues, our finance backend will review the transaction ID.',
+            refund: 'Refund requests are queued in the billing service. Most payouts complete within 3–5 business days after approval.',
+            account: 'Your account authentication layer is stable. Try resetting your password or checking the verification status in the profile settings.',
+            login: 'Login requests are processed through the auth API. If you are locked out, reset your password or contact the support queue.',
+            api: 'The API gateway is operational. Check the status page for endpoint health and retry the request with a fresh session token.',
+            ticket: 'Support tickets are routed to the issue queue and assigned to the correct backend team based on the category and urgency.',
+            dispute: 'Disputes are reviewed by the compliance and billing services. We recommend sending the order ID and screenshots for faster handling.',
+            database: 'The database cluster is responding normally. We are monitoring replication lag and connection pool pressure for the next incident window.',
+            webhook: 'Webhook delivery is being retried from the queue. Check your endpoint signature and the retry log before resubmitting.',
+            default: 'I can help with payments, login issues, API errors, refunds, compliance questions, support tickets, webhooks, or database incidents. What do you need help with?'
+        };
+
+        chatbotToggle.addEventListener('click', () => {
+            chatbotWidget.classList.toggle('open');
+        });
+
+        chatbotOptionButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                chatInput.value = button.textContent;
+                chatInput.focus();
+            });
+        });
+
+        const getBackendReply = (value) => {
+            const lower = value.toLowerCase();
+
+            if (lower.includes('payment') || lower.includes('billing') || lower.includes('charge')) return backendResponses.payment;
+            if (lower.includes('refund') || lower.includes('payout')) return backendResponses.refund;
+            if (lower.includes('login') || lower.includes('password') || lower.includes('account')) return backendResponses.account;
+            if (lower.includes('api') || lower.includes('endpoint') || lower.includes('error')) return backendResponses.api;
+            if (lower.includes('ticket') || lower.includes('support') || lower.includes('issue')) return backendResponses.ticket;
+            if (lower.includes('dispute') || lower.includes('fraud') || lower.includes('chargeback')) return backendResponses.dispute;
+            if (lower.includes('database') || lower.includes('db') || lower.includes('server')) return backendResponses.database;
+            if (lower.includes('webhook') || lower.includes('callback')) return backendResponses.webhook;
+
+            return backendResponses.default;
+        };
+
+        const sendMessage = () => {
+            const value = chatInput.value.trim();
+            if (!value) return;
+
+            const body = document.querySelector('.chatbot-body');
+
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user';
+            userMessage.textContent = value;
+
+            const botMessage = document.createElement('div');
+            botMessage.className = 'message bot';
+            botMessage.textContent = getBackendReply(value);
+
+            body.appendChild(userMessage);
+            body.appendChild(botMessage);
+            chatInput.value = '';
+            body.scrollTop = body.scrollHeight;
+        };
+
+        chatSend.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

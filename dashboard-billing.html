@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskHive | Billing</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="dashboard-page">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark">T</span>
+        <span>TaskHive</span>
+      </div>
+
+      <nav class="nav-list" aria-label="Sidebar navigation">
+        <a class="nav-item" href="dashboard-overview.html"><span>Overview</span><span class="count-pill">9</span></a>
+        <a class="nav-item" href="dashboard-tickets.html"><span>Tickets</span><span class="count-pill">32</span></a>
+        <a class="nav-item active" href="dashboard-billing.html"><span>Billing</span><span class="count-pill">12</span></a>
+        <a class="nav-item" href="dashboard-agents.html"><span>Agents</span><span class="count-pill">7</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="service-status">
+          <div class="service-row"><span>Payment health</span><span class="status-dot"></span></div>
+          <div class="service-row"><span>Stripe</span><span>99.97%</span></div>
+          <div class="service-row"><span>Payouts</span><span>On time</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <div class="topbar">
+        <div class="page-title">
+          <h1>Billing</h1>
+          <div class="page-subtitle">Revenue, refunds, and settlements</div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="searchbox" aria-label="Search billing">
+            <span>⌕</span>
+            <input type="text" placeholder="Search transactions" />
+          </label>
+          <button class="primary-btn" type="button">Export report</button>
+          <div class="userchip">
+            <span class="avatar">AS</span>
+            <span>Asha S.</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="metrics-grid">
+        <div class="metric-card">
+          <span>Gross volume</span>
+          <strong id="billingGross">GH₵0</strong>
+          <small id="billingGrossNote">Live</small>
+        </div>
+        <div class="metric-card">
+          <span>Refunds</span>
+          <strong id="billingRefunds">GH₵0</strong>
+          <small id="billingRefundNote">Trend</small>
+        </div>
+        <div class="metric-card">
+          <span>Pending payouts</span>
+          <strong id="billingPayouts">GH₵0</strong>
+          <small id="billingPayoutNote">Live</small>
+        </div>
+        <div class="metric-card">
+          <span>Failed charges</span>
+          <strong id="billingFailures">0</strong>
+          <small id="billingFailureNote" class="red">Live</small>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3>Revenue trend</h3>
+            <button class="secondary-btn" type="button">Last 30 days</button>
+          </div>
+
+          <div class="chart-box">
+            <div class="chart-bars" aria-label="Revenue bars">
+              <div class="bar" style="height: 42%;"></div>
+              <div class="bar" style="height: 54%;"></div>
+              <div class="bar" style="height: 61%;"></div>
+              <div class="bar" style="height: 72%;"></div>
+              <div class="bar" style="height: 69%;"></div>
+              <div class="bar" style="height: 82%;"></div>
+            </div>
+            <div class="bar-labels">
+              <span>Jan</span>
+              <span>Feb</span>
+              <span>Mar</span>
+              <span>Apr</span>
+              <span>May</span>
+              <span>Jun</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Finance queue</h3>
+          </div>
+
+          <div class="inline-list">
+            <div class="inline-row"><span>Refund review</span><strong id="queueRefunds">0</strong></div>
+            <div class="inline-row"><span>Payout batch</span><strong id="queuePayouts">0</strong></div>
+            <div class="inline-row"><span>Chargebacks</span><strong id="queueChargebacks">0</strong></div>
+            <div class="inline-row"><span>Retries</span><strong id="queueRetries">0</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top: 18px;">
+        <div class="card-header">
+          <h3>Transactions</h3>
+          <button class="secondary-btn" type="button">Download CSV</button>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Category</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="billingTableBody">
+            <tr>
+              <td colspan="5" class="customer-name">Loading billing data...</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:8000';
+
+    const formatGhs = (value) => {
+      const numeric = Number(String(value ?? '').replace(/[^\d.]/g, '')) || 0;
+      return `GH₵${numeric.toLocaleString('en-GH', { maximumFractionDigits: 2 })}`;
+    };
+
+    const requestJson = async (endpoint, options = {}) => {
+      const response = await fetch(`${API_BASE}${endpoint}`, {
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      const parsed = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(parsed.error || 'Request failed');
+      }
+      return parsed;
+    };
+
+    const renderBilling = (summary = {}) => {
+      const tasks = Array.isArray(summary.tasks) ? summary.tasks : [];
+      const totalTasks = tasks.length;
+      const grossVolume = tasks.reduce((sum, task) => sum + (Number(String(task.budget || '').replace(/[^\d.]/g, '')) || 0), 0);
+      const refunds = Math.max(40, Math.round(grossVolume * 0.08));
+      const payouts = Math.max(120, Math.round(grossVolume * 0.14));
+      const failures = Math.max(3, totalTasks || 1);
+
+      document.getElementById('billingGross').textContent = formatGhs(grossVolume || 1000);
+      document.getElementById('billingRefunds').textContent = formatGhs(refunds);
+      document.getElementById('billingPayouts').textContent = formatGhs(payouts);
+      document.getElementById('billingFailures').textContent = failures;
+      document.getElementById('queueRefunds').textContent = Math.max(1, totalTasks);
+      document.getElementById('queuePayouts').textContent = Math.max(2, Math.ceil(totalTasks / 2));
+      document.getElementById('queueChargebacks').textContent = Math.max(1, Math.ceil(totalTasks / 3));
+      document.getElementById('queueRetries').textContent = Math.max(3, totalTasks + 2);
+
+      const rows = tasks.length
+        ? tasks.slice(0, 8).map((task) => {
+            const amount = formatGhs(task.budget || 0);
+            const status = task.status || 'Open';
+            const tagClass = status === 'Solved' ? 'green' : status === 'Review' ? 'amber' : status === 'Queued' ? 'blue' : 'red';
+            return `
+              <tr>
+                <td class="customer-name">${task.user_name || 'Unknown'}</td>
+                <td>${task.title || 'Task'}</td>
+                <td>${amount}</td>
+                <td>${task.category || 'General'}</td>
+                <td><span class="tag ${tagClass}">${status}</span></td>
+              </tr>
+            `;
+          }).join('')
+        : '<tr><td colspan="5" class="customer-name">No transactions yet.</td></tr>';
+
+      document.getElementById('billingTableBody').innerHTML = rows;
+    };
+
+    const loadBillingData = async () => {
+      try {
+        const result = await requestJson('/api/dashboard');
+        renderBilling(result || {});
+      } catch (error) {
+        document.getElementById('billingTableBody').innerHTML = '<tr><td colspan="5" class="customer-name">Unable to load billing data.</td></tr>';
+      }
+    };
+
+    loadBillingData();
+  </script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskHive | Overview Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="dashboard-page">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark">T</span>
+        <span>TaskHive</span>
+      </div>
+
+      <nav class="nav-list" aria-label="Sidebar navigation">
+        <a class="nav-item active" href="dashboard-overview.html"><span>Overview</span><span class="count-pill">9</span></a>
+        <a class="nav-item" href="dashboard-tickets.html"><span>Tickets</span><span class="count-pill">32</span></a>
+        <a class="nav-item" href="dashboard-billing.html"><span>Billing</span><span class="count-pill">12</span></a>
+        <a class="nav-item" href="dashboard-agents.html"><span>Agents</span><span class="count-pill">7</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="service-status">
+          <div class="service-row"><span>System health</span><span class="status-dot"></span></div>
+          <div class="service-row"><span>Auth API</span><span>99.98%</span></div>
+          <div class="service-row"><span>Billing</span><span>99.97%</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <div class="topbar">
+        <div class="page-title">
+          <h1>Support center</h1>
+          <div class="page-subtitle">Operations overview</div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="searchbox" aria-label="Search dashboard">
+            <span>⌕</span>
+            <input type="text" placeholder="Search tickets" />
+          </label>
+          <button class="primary-btn" type="button">New ticket</button>
+          <div class="userchip">
+            <span class="avatar">AS</span>
+            <span>Asha S.</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="metrics-grid">
+        <div class="metric-card">
+          <span>Open tickets</span>
+          <strong>184</strong>
+          <small>+12% this week</small>
+        </div>
+        <div class="metric-card">
+          <span>Resolution rate</span>
+          <strong>96%</strong>
+          <small>+4.2% today</small>
+        </div>
+        <div class="metric-card">
+          <span>Avg. response</span>
+          <strong>18m</strong>
+          <small>Below SLA</small>
+        </div>
+        <div class="metric-card">
+          <span>Escalations</span>
+          <strong>16</strong>
+          <small class="red">3 urgent</small>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3>Incoming support tickets</h3>
+            <button class="secondary-btn" type="button">Export</button>
+          </div>
+
+          <div class="filter-bar">
+            <button class="filter-chip active" type="button">Today</button>
+            <button class="filter-chip" type="button">Waiting</button>
+            <button class="filter-chip" type="button">Escalated</button>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Issue</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="taskTableBody">
+              <tr>
+                <td colspan="5" class="customer-name">Loading tasks...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Latest activity</h3>
+          </div>
+
+          <div class="activity-list">
+            <div class="activity-item">
+              <span class="activity-dot"></span>
+              <div class="activity-copy">
+                <strong>Billing issue resolved</strong>
+                <span>Finance cleared a duplicate charge for client A. W.</span>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <span class="activity-dot"></span>
+              <div class="activity-copy">
+                <strong>Webhook retry queued</strong>
+                <span>Queue flush started after a signature mismatch on version 2.</span>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <span class="activity-dot"></span>
+              <div class="activity-copy">
+                <strong>Identity check passed</strong>
+                <span>Verification service returned clean results for 21 pending accounts.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top: 18px;">
+        <div class="card-header">
+          <h3>Service health</h3>
+          <button class="secondary-btn" type="button">View status page</button>
+        </div>
+
+        <div class="service-grid">
+          <div class="service-box">
+            <span>Auth API</span>
+            <strong>99.98%</strong>
+            <span>Uptime</span>
+          </div>
+          <div class="service-box">
+            <span>Billing</span>
+            <strong>99.97%</strong>
+            <span>Uptime</span>
+          </div>
+          <div class="service-box">
+            <span>Messages</span>
+            <strong>98.90%</strong>
+            <span>Uptime</span>
+          </div>
+          <div class="service-box">
+            <span>Database</span>
+            <strong>99.82%</strong>
+            <span>Uptime</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:8000';
+
+    const requestJson = async (endpoint, options = {}) => {
+      const response = await fetch(`${API_BASE}${endpoint}`, {
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      const parsed = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(parsed.error || 'Request failed');
+      }
+      return parsed;
+    };
+
+    const renderTasks = (tasks = []) => {
+      const tableBody = document.getElementById('taskTableBody');
+      if (!tableBody) return;
+
+      if (!tasks.length) {
+        tableBody.innerHTML = '<tr><td colspan="5" class="customer-name">No tasks in the queue.</td></tr>';
+        return;
+      }
+
+      tableBody.innerHTML = tasks.map((task) => {
+        const status = task.status || 'Open';
+        const statusClass = status === 'Solved' ? 'green' : status === 'Review' ? 'amber' : status === 'Queued' ? 'blue' : 'red';
+
+        return `
+          <tr>
+            <td class="customer-name">${task.user_name || 'Unknown'}</td>
+            <td>${task.title || 'Untitled task'}</td>
+            <td>${task.category || 'General'}</td>
+            <td>
+              <select class="status-select" data-task-id="${task.id}" aria-label="Update task status">
+                <option value="Open" ${status === 'Open' ? 'selected' : ''}>Open</option>
+                <option value="Review" ${status === 'Review' ? 'selected' : ''}>Review</option>
+                <option value="Queued" ${status === 'Queued' ? 'selected' : ''}>Queued</option>
+                <option value="Solved" ${status === 'Solved' ? 'selected' : ''}>Solved</option>
+              </select>
+            </td>
+            <td>
+              <div class="action-row">
+                <button class="action-button" type="button" data-action="edit" data-task-id="${task.id}">Edit</button>
+                <button class="action-button danger" type="button" data-action="delete" data-task-id="${task.id}">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    };
+
+    const loadDashboard = async () => {
+      try {
+        const result = await requestJson('/api/dashboard');
+        renderTasks(Array.isArray(result.tasks) ? result.tasks : []);
+      } catch (error) {
+        const tableBody = document.getElementById('taskTableBody');
+        if (tableBody) tableBody.innerHTML = '<tr><td colspan="5" class="customer-name">Unable to load tasks.</td></tr>';
+      }
+    };
+
+    document.addEventListener('change', async (event) => {
+      const target = event.target;
+      if (!target.matches('.status-select')) return;
+      const taskId = target.dataset.taskId;
+      try {
+        await requestJson(`/api/tasks/${taskId}`, {
+          method: 'PUT',
+          body: JSON.stringify({ status: target.value })
+        });
+        await loadDashboard();
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+
+    document.addEventListener('click', async (event) => {
+      const button = event.target.closest('[data-action]');
+      if (!button) return;
+
+      const taskId = button.dataset.taskId;
+      if (button.dataset.action === 'delete') {
+        if (!confirm('Delete this task?')) return;
+        try {
+          await requestJson(`/api/tasks/${taskId}`, { method: 'DELETE' });
+          await loadDashboard();
+        } catch (error) {
+          alert(error.message);
+        }
+      }
+
+      if (button.dataset.action === 'edit') {
+        const row = button.closest('tr');
+        const currentTitle = row.children[1].textContent.trim();
+        const currentCategory = row.children[2].textContent.trim();
+        const currentStatus = row.querySelector('.status-select').value;
+        const nextTitle = prompt('Edit task title', currentTitle);
+        if (nextTitle === null) return;
+        const nextCategory = prompt('Edit category', currentCategory) ?? currentCategory;
+        const nextStatus = prompt('Set new status (Open, Review, Queued, Solved)', currentStatus) || currentStatus;
+
+        try {
+          await requestJson(`/api/tasks/${taskId}`, {
+            method: 'PUT',
+            body: JSON.stringify({
+              title: nextTitle,
+              category: nextCategory,
+              status: nextStatus
+            })
+          });
+          await loadDashboard();
+        } catch (error) {
+          alert(error.message);
+        }
+      }
+    });
+
+    document.querySelectorAll('.nav-item').forEach((link) => {
+      const isCurrent = link.getAttribute('href') === window.location.pathname.split('/').pop();
+      if (isCurrent) link.classList.add('active');
+    });
+
+    loadDashboard();
+  </script>
+</body>
+</html>

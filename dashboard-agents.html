@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskHive | Agents</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="dashboard-page">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark">T</span>
+        <span>TaskHive</span>
+      </div>
+
+      <nav class="nav-list" aria-label="Sidebar navigation">
+        <a class="nav-item" href="dashboard-overview.html"><span>Overview</span><span class="count-pill">9</span></a>
+        <a class="nav-item" href="dashboard-tickets.html"><span>Tickets</span><span class="count-pill">32</span></a>
+        <a class="nav-item" href="dashboard-billing.html"><span>Billing</span><span class="count-pill">12</span></a>
+        <a class="nav-item active" href="dashboard-agents.html"><span>Agents</span><span class="count-pill">7</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="service-status">
+          <div class="service-row"><span>Agent status</span><span class="status-dot"></span></div>
+          <div class="service-row"><span>Available</span><span>05</span></div>
+          <div class="service-row"><span>Busy</span><span>02</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <div class="topbar">
+        <div class="page-title">
+          <h1>Agents</h1>
+          <div class="page-subtitle">Team assignments and performance</div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="searchbox" aria-label="Search agents">
+            <span>⌕</span>
+            <input type="text" placeholder="Search team" />
+          </label>
+          <button class="primary-btn" type="button">Add agent</button>
+          <div class="userchip">
+            <span class="avatar">AS</span>
+            <span>Asha S.</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="metrics-grid">
+        <div class="metric-card">
+          <span>Team capacity</span>
+          <strong>86%</strong>
+          <small>Healthy load</small>
+        </div>
+        <div class="metric-card">
+          <span>Avg. CSAT</span>
+          <strong>4.9/5</strong>
+          <small>Excellent</small>
+        </div>
+        <div class="metric-card">
+          <span>Assigned cases</span>
+          <strong>42</strong>
+          <small>7 pending</small>
+        </div>
+        <div class="metric-card">
+          <span>Missed SLA</span>
+          <strong>02</strong>
+          <small class="red">Down this week</small>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h3>Admin user management</h3>
+          <button class="secondary-btn" type="button">Refresh roster</button>
+        </div>
+
+        <form id="userForm" class="user-form">
+          <input type="text" name="name" placeholder="Full name" required />
+          <input type="email" name="email" placeholder="Email address" required />
+          <select name="role">
+            <option value="admin">Admin</option>
+            <option value="support">Support</option>
+            <option value="billing">Billing</option>
+          </select>
+          <button class="primary-btn" type="submit">Add user</button>
+        </form>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Last login</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="userTableBody">
+            <tr>
+              <td colspan="5" class="customer-name">Loading users...</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="dashboard-grid" style="margin-top: 18px;">
+        <div class="card">
+          <div class="card-header">
+            <h3>Agent roster</h3>
+            <button class="secondary-btn" type="button">Team schedule</button>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th>Shift</th>
+                <th>Assigned</th>
+                <th>Score</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="customer-name">Grace H.</td>
+                <td>09:00 - 17:00</td>
+                <td>12</td>
+                <td>4.9</td>
+                <td><span class="tag green">Available</span></td>
+              </tr>
+              <tr>
+                <td class="customer-name">Jules T.</td>
+                <td>10:30 - 18:30</td>
+                <td>07</td>
+                <td>4.8</td>
+                <td><span class="tag amber">Busy</span></td>
+              </tr>
+              <tr>
+                <td class="customer-name">Rocco B.</td>
+                <td>08:00 - 16:00</td>
+                <td>09</td>
+                <td>5.0</td>
+                <td><span class="tag green">Available</span></td>
+              </tr>
+              <tr>
+                <td class="customer-name">Hugo L.</td>
+                <td>12:00 - 20:00</td>
+                <td>06</td>
+                <td>4.7</td>
+                <td><span class="tag amber">Busy</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Performance highlights</h3>
+          </div>
+
+          <div class="inline-list">
+            <div class="inline-row"><span>Top resolver</span><strong>Rocco B.</strong></div>
+            <div class="inline-row"><span>Fastest average</span><strong>11m</strong></div>
+            <div class="inline-row"><span>Escalations</span><strong>3 this week</strong></div>
+            <div class="inline-row"><span>First response</span><strong>96%</strong></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:8000';
+
+    const requestJson = async (endpoint, options = {}) => {
+      const response = await fetch(`${API_BASE}${endpoint}`, {
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      const parsed = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(parsed.error || 'Request failed');
+      }
+      return parsed;
+    };
+
+    const renderUsers = (users = []) => {
+      const tableBody = document.getElementById('userTableBody');
+      if (!tableBody) return;
+
+      if (!users.length) {
+        tableBody.innerHTML = '<tr><td colspan="5" class="customer-name">No users found.</td></tr>';
+        return;
+      }
+
+      tableBody.innerHTML = users.map((user) => `
+        <tr>
+          <td class="customer-name">${user.name || 'Unknown'}</td>
+          <td>${user.email || ''}</td>
+          <td>${user.role || 'admin'}</td>
+          <td>${user.last_login ? new Date(user.last_login).toLocaleString() : 'Never'}</td>
+          <td>
+            <div class="action-row">
+              <button class="action-button" type="button" data-user-action="edit" data-user-id="${user.id}">Edit</button>
+              <button class="action-button danger" type="button" data-user-action="delete" data-user-id="${user.id}">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    };
+
+    const loadUsers = async () => {
+      try {
+        const result = await requestJson('/api/users');
+        renderUsers(Array.isArray(result) ? result : []);
+      } catch (error) {
+        const tableBody = document.getElementById('userTableBody');
+        if (tableBody) tableBody.innerHTML = '<tr><td colspan="5" class="customer-name">Unable to load users.</td></tr>';
+      }
+    };
+
+    document.getElementById('userForm')?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const payload = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        role: form.role.value,
+        password: 'Temp123!'
+      };
+
+      try {
+        await requestJson('/api/users', {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        form.reset();
+        await loadUsers();
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+
+    document.addEventListener('click', async (event) => {
+      const button = event.target.closest('[data-user-action]');
+      if (!button) return;
+      const userId = button.dataset.userId;
+
+      if (button.dataset.userAction === 'delete') {
+        if (!confirm('Delete this admin user?')) return;
+        try {
+          await requestJson(`/api/users/${userId}`, { method: 'DELETE' });
+          await loadUsers();
+        } catch (error) {
+          alert(error.message);
+        }
+      }
+
+      if (button.dataset.userAction === 'edit') {
+        const row = button.closest('tr');
+        const name = row.children[0].textContent.trim();
+        const email = row.children[1].textContent.trim();
+        const role = row.children[2].textContent.trim();
+
+        const nextName = prompt('Update full name', name);
+        if (nextName === null) return;
+        const nextEmail = prompt('Update email', email);
+        if (nextEmail === null) return;
+        const nextRole = prompt('Update role (admin/support/billing)', role) || role;
+
+        try {
+          await requestJson(`/api/users/${userId}`, {
+            method: 'PUT',
+            body: JSON.stringify({
+              name: nextName,
+              email: nextEmail,
+              role: nextRole
+            })
+          });
+          await loadUsers();
+        } catch (error) {
+          alert(error.message);
+        }
+      }
+    });
+
+    document.querySelectorAll('.nav-item').forEach((link) => {
+      const isCurrent = link.getAttribute('href') === window.location.pathname.split('/').pop();
+      if (isCurrent) link.classList.add('active');
+    });
+
+    loadUsers();
+  </script>
+</body>
+</html>
